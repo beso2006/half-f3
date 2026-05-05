@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة ذهنية - مهارات الأسرة لتربية الأطفال ذوي الاحتياجات الخاصة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #C8763A;
+    --primary-light: #E8A06A;
+    --green: #4A9B6F;
+    --green-light: #6DBF94;
+    --blue: #2E6DA4;
+    --blue-light: #5B9ED4;
+    --purple: #7B5EA7;
+    --purple-light: #A888D4;
+    --rose: #C24D6A;
+    --rose-light: #E07A94;
+    --teal: #2A8C8C;
+    --teal-light: #5AB8B8;
+    --gold: #D4A017;
+    --cream: #FDF8F0;
+    --dark: #2C1810;
+    --mid: #5C3820;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #FDF8F0 0%, #F5EDE0 40%, #EDE0CC 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(200,118,58,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(74,155,111,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(46,109,164,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 30px 20px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .main-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-family: 'Amiri', serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 24px;
+    border-radius: 30px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 15px rgba(200,118,58,0.3);
+  }
+
+  .main-title {
+    font-family: 'Amiri', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .main-title span {
+    color: var(--primary);
+  }
+
+  .main-subtitle {
+    font-size: 17px;
+    color: var(--mid);
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .header-line {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Central node */
+  .central-hub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 50px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff5ea, var(--primary-light), var(--primary));
+    box-shadow: 
+      0 0 0 8px rgba(200,118,58,0.15),
+      0 0 0 16px rgba(200,118,58,0.08),
+      0 20px 60px rgba(200,118,58,0.35);
+    position: relative;
+    animation: pulse-hub 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-hub {
+    0%, 100% { box-shadow: 0 0 0 8px rgba(200,118,58,0.15), 0 0 0 16px rgba(200,118,58,0.08), 0 20px 60px rgba(200,118,58,0.35); }
+    50% { box-shadow: 0 0 0 12px rgba(200,118,58,0.2), 0 0 0 24px rgba(200,118,58,0.1), 0 25px 70px rgba(200,118,58,0.4); }
+  }
+
+  .central-hub-inner {
+    text-align: center;
+    color: white;
+    padding: 20px;
+  }
+
+  .central-hub-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+
+  .central-hub-title {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  /* Sections grid */
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+
+  /* Section card */
+  .section-card {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    background: white;
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .section-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.15);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-card:nth-child(1) { animation-delay: 0.1s; }
+  .section-card:nth-child(2) { animation-delay: 0.2s; }
+  .section-card:nth-child(3) { animation-delay: 0.3s; }
+  .section-card:nth-child(4) { animation-delay: 0.4s; }
+  .section-card:nth-child(5) { animation-delay: 0.5s; }
+  .section-card:nth-child(6) { animation-delay: 0.6s; }
+
+  /* Section header */
+  .section-header {
+    padding: 22px 24px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -10px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .section-icon-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-emoji {
+    font-size: 36px;
+    background: rgba(255,255,255,0.25);
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    backdrop-filter: blur(10px);
+  }
+
+  .section-title-wrap h3 {
+    font-family: 'Amiri', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .section-title-wrap .section-num {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  /* Color themes */
+  .theme-orange .section-header { background: linear-gradient(135deg, #C8763A, #E8A06A); }
+  .theme-green .section-header { background: linear-gradient(135deg, #4A9B6F, #6DBF94); }
+  .theme-blue .section-header { background: linear-gradient(135deg, #2E6DA4, #5B9ED4); }
+  .theme-purple .section-header { background: linear-gradient(135deg, #7B5EA7, #A888D4); }
+  .theme-rose .section-header { background: linear-gradient(135deg, #C24D6A, #E07A94); }
+  .theme-teal .section-header { background: linear-gradient(135deg, #2A8C8C, #5AB8B8); }
+
+  .theme-orange { border-top: 4px solid var(--primary); }
+  .theme-green { border-top: 4px solid var(--green); }
+  .theme-blue { border-top: 4px solid var(--blue); }
+  .theme-purple { border-top: 4px solid var(--purple); }
+  .theme-rose { border-top: 4px solid var(--rose); }
+  .theme-teal { border-top: 4px solid var(--teal); }
+
+  /* Points list */
+  .section-body {
+    padding: 20px 22px 24px;
+    background: white;
+  }
+
+  .point-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #F0E8DC;
+    position: relative;
+  }
+
+  .point-item:last-child { border-bottom: none; }
+
+  .point-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    margin-top: 1px;
+  }
+
+  .theme-orange .point-dot { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+  .theme-green .point-dot { background: linear-gradient(135deg, var(--green), var(--green-light)); }
+  .theme-blue .point-dot { background: linear-gradient(135deg, var(--blue), var(--blue-light)); }
+  .theme-purple .point-dot { background: linear-gradient(135deg, var(--purple), var(--purple-light)); }
+  .theme-rose .point-dot { background: linear-gradient(135deg, var(--rose), var(--rose-light)); }
+  .theme-teal .point-dot { background: linear-gradient(135deg, var(--teal), var(--teal-light)); }
+
+  .point-text {
+    font-size: 14px;
+    color: #3D2510;
+    line-height: 1.65;
+    font-weight: 400;
+    flex: 1;
+  }
+
+  .point-text strong {
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  /* Sub-tags */
+  .sub-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin: 3px 2px 0;
+    color: white;
+  }
+
+  .theme-orange .sub-tag { background: var(--primary); }
+  .theme-green .sub-tag { background: var(--green); }
+  .theme-blue .sub-tag { background: var(--blue); }
+  .theme-purple .sub-tag { background: var(--purple); }
+  .theme-rose .sub-tag { background: var(--rose); }
+  .theme-teal .sub-tag { background: var(--teal); }
+
+  /* Stages timeline */
+  .stages-section {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--gold);
+    animation: fadeInUp 0.6s ease 0.7s forwards;
+    opacity: 0;
+  }
+
+  .stages-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stages-icon {
+    font-size: 38px;
+    background: linear-gradient(135deg, #F0C040, #D4A017);
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(212,160,23,0.3);
+  }
+
+  .stages-title {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .stages-subtitle {
+    font-size: 13px;
+    color: #8B6040;
+    margin-top: 3px;
+  }
+
+  .stages-timeline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .stages-timeline::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    right: 5%;
+    left: 5%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--green), var(--primary));
+    opacity: 0.3;
+    border-radius: 2px;
+  }
+
+  .stage-item {
+    flex: 1;
+    min-width: 160px;
+    text-align: center;
+    padding: 0 12px;
+    position: relative;
+  }
+
+  .stage-bubble {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+  }
+
+  .stage-item:hover .stage-bubble { transform: scale(1.15); }
+
+  .stage-1 .stage-bubble { background: linear-gradient(135deg, #FFE4E1, #FF8080); }
+  .stage-2 .stage-bubble { background: linear-gradient(135deg, #FFE8CC, #FFA040); }
+  .stage-3 .stage-bubble { background: linear-gradient(135deg, #E8E0FF, #9070D0); }
+  .stage-4 .stage-bubble { background: linear-gradient(135deg, #FFD0DC, #E05070); }
+  .stage-5 .stage-bubble { background: linear-gradient(135deg, #D0F0FF, #4090C0); }
+  .stage-final .stage-bubble { background: linear-gradient(135deg, #D0FFE8, #40B870); }
+
+  .stage-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    font-family: 'Amiri', serif;
+  }
+
+  .stage-desc {
+    font-size: 12px;
+    color: #7A5030;
+    line-height: 1.5;
+  }
+
+  .arrow-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 18px;
+    color: var(--primary);
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  /* Factors section */
+  .factors-section {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--teal);
+    animation: fadeInUp 0.6s ease 0.8s forwards;
+    opacity: 0;
+  }
+
+  .factors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .factor-card {
+    background: linear-gradient(135deg, #F8FBF9, #EDF5F0);
+    border: 1.5px solid #D0E8DC;
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .factor-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--teal);
+    box-shadow: 0 8px 24px rgba(42,140,140,0.15);
+  }
+
+  .factor-icon { font-size: 30px; margin-bottom: 10px; }
+  .factor-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    font-family: 'Amiri', serif;
+  }
+  .factor-desc { font-size: 12px; color: #5A7060; line-height: 1.5; }
+
+  /* Support section */
+  .support-section {
+    background: linear-gradient(135deg, #1A3A5C, #2E6DA4);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 30px rgba(46,109,164,0.3);
+    animation: fadeInUp 0.6s ease 0.9s forwards;
+    opacity: 0;
+    color: white;
+  }
+
+  .support-title {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .support-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 20px 16px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .support-card:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-3px);
+  }
+
+  .support-card-icon { font-size: 28px; margin-bottom: 10px; }
+  .support-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-family: 'Amiri', serif;
+  }
+
+  .support-card-text {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  /* Footer summary */
+  .footer-summary {
+    background: linear-gradient(135deg, #2C1810, #5C3820);
+    border-radius: 24px;
+    padding: 36px;
+    text-align: center;
+    color: white;
+    animation: fadeInUp 0.6s ease 1s forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-summary::before {
+    content: '❤️';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.04;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .footer-summary h3 {
+    font-family: 'Amiri', serif;
+    font-size: 26px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .footer-summary p {
+    font-size: 16px;
+    opacity: 0.85;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .footer-keys {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .key-item {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Section 7 full-width */
+  .full-width-card {
+    grid-column: 1 / -1;
+  }
+
+  .full-width-card .section-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .full-width-card .point-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #F0E8DC;
+    border-left: 1px solid #F0E8DC;
+  }
+
+  .full-width-card .point-item:nth-last-child(-n+3) { border-bottom: none; }
+
+  @media (max-width: 900px) {
+    .sections-grid { grid-template-columns: 1fr 1fr; }
+    .factors-grid { grid-template-columns: repeat(2, 1fr); }
+    .support-grid { grid-template-columns: 1fr 1fr; }
+    .stages-timeline { flex-wrap: wrap; }
+    .full-width-card .section-body { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .sections-grid { grid-template-columns: 1fr; }
+    .main-title { font-size: 28px; }
+    .support-grid { grid-template-columns: 1fr; }
+    .factors-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <div class="main-header">
+    <div class="header-badge">الفصل الثالث • التربية الأسرية</div>
+    <h1 class="main-title">مهارات الأسرة لتربية<br><span>الأطفال ذوي الاحتياجات الخاصة</span></h1>
+    <p class="main-subtitle">خريطة ذهنية شاملة ومفصّلة • د. دعاء عطا الله</p>
+    <div class="header-line"></div>
+  </div>
+
+  <!-- Central Hub -->
+  <div class="central-hub">
+    <div class="central-hub-inner">
+      <span class="central-hub-icon">👨‍👩‍👧‍👦</span>
+      <div class="central-hub-title">الأسرة<br>محور التغيير</div>
+    </div>
+  </div>
+
+  <!-- Main Sections Grid -->
+  <div class="sections-grid">
+
+    <!-- Card 1: مهارات التكيف والاندماج -->
+    <div class="section-card theme-orange">
+      <div class="section-header">
+        <div class="section-icon-wrap">
+          <div class="section-emoji">🤝</div>
+          <div class="section-title-wrap">
+            <div class="section-num">المحور الأول</div>
+            <h3>مهارات التكيف والاندماج</h3>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="point-item">
+          <div class="point-dot">١</div>
+          <div class="point-text"><strong>تقبّل الإعاقة:</strong> تخطي عقبة القبول أولاً ليتمكن الوالدان من التعامل السليم مع طفلهما</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٢</div>
+          <div class="point-text"><strong>الاستعانة بالمتخصصين:</strong> العلاج النفسي والطبي والأكاديمي لمساعدة الطفل</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٣</div>
+          <div class="point-text"><strong>الدمج التعليمي:</strong> إلحاق الطفل بمدارس خاصة تناسب نوع إعاقته</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٤</div>
+          <div class="point-text"><strong>الاندماج الاجتماعي:</strong> تشجيع الطفل على التفاعل مع المجتمع وعدم عزله خوفاً من تعليقات الآخرين</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٥</div>
+          <div class="point-text"><strong>المهارات الاجتماعية:</strong> توفير برامج تنمي قدرة الطفل على التفاعل الاجتماعي</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: الدعم العاطفي والنفسي -->
+    <div class="section-card theme-rose">
+      <div class="section-header">
+        <div class="section-icon-wrap">
+          <div class="section-emoji">💖</div>
+          <div class="section-title-wrap">
+            <div class="section-num">المحور الثاني</div>
+            <h3>الدعم العاطفي والنفسي</h3>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="point-item">
+          <div class="point-dot">١</div>
+          <div class="point-text"><strong>المحبة والأمان:</strong> إشعار الطفل بالحب والاهتمام والقدرة على حمايته</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٢</div>
+          <div class="point-text"><strong>الثقة بالنفس:</strong> تنمية ثقة الطفل بنفسه وإبداء السعادة بوجوده في الأسرة</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٣</div>
+          <div class="point-text"><strong>الثناء والتحفيز:</strong> مكافأة الطفل على كل إنجاز مهما كان صغيراً لتنمية اعتزازه بنفسه</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٤</div>
+          <div class="point-text"><strong>الصبر والهدوء:</strong> التحلي بالصبر وتجنب تعنيف الطفل تحت أي ظرف</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٥</div>
+          <div class="point-text"><strong>الاستقلالية:</strong> تعليم الطفل الاعتماد على نفسه واستثمار قدراته بدلاً من المساعدة الدائمة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: التوازن الأسري -->
+    <div class="section-card theme-green">
+      <div class="section-header">
+        <div class="section-icon-wrap">
+          <div class="section-emoji">⚖️</div>
+          <div class="section-title-wrap">
+            <div class="section-num">المحور الثالث</div>
+            <h3>التوازن داخل الأسرة</h3>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="point-item">
+          <div class="point-dot">١</div>
+          <div class="point-text"><strong>عدم التمحور حول الطفل:</strong> عدم جعله المحور الوحيد للعائلة على حساب إخوته</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٢</div>
+          <div class="point-text"><strong>حقوق الإخوة:</strong> عدم تحميل الإخوة مسؤولية الطفل دائماً، فلهم احتياجاتهم وحقوقهم</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٣</div>
+          <div class="point-text"><strong>علاقات الأخوة:</strong> بناء علاقات محبة وتعاون بين الأبناء دون استغلال أو أنانية</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٤</div>
+          <div class="point-text"><strong>تجنب المقارنات:</strong> عدم مقارنة الطفل بإخوته سواء سلباً أو إيجاباً</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٥</div>
+          <div class="point-text"><strong>الخصوصية:</strong> عدم التحدث عن إعاقة الطفل أمامه حتى لا يشعر بالنقص</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: التعليم والتأهيل -->
+    <div class="section-card theme-blue">
+      <div class="section-header">
+        <div class="section-icon-wrap">
+          <div class="section-emoji">📚</div>
+          <div class="section-title-wrap">
+            <div class="section-num">المحور الرابع</div>
+            <h3>التعليم والتأهيل</h3>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="point-item">
+          <div class="point-dot">١</div>
+          <div class="point-text"><strong>فهم الإعاقة:</strong> الوعي الكامل بطبيعة الإعاقة وتطورها وكيفية التعامل معها</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٢</div>
+          <div class="point-text"><strong>تنويع الأساليب:</strong> اتباع طرق تعليم مختلفة إذا لم تنجح طريقة معينة</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٣</div>
+          <div class="point-text"><strong>مهارات الحياة اليومية:</strong> تدريب الطفل على الاعتناء بالذات والمهارات الحياتية</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٤</div>
+          <div class="point-text"><strong>الأدوات المساعدة:</strong> توفير الأجهزة والأدوات التي تساعدهم سمعياً وبصرياً</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٥</div>
+          <div class="point-text"><strong>الطموح الواقعي:</strong> تشجيع الطفل على النجاح ضمن حدود قدراته الفعلية</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: السلوك والتربية -->
+    <div class="section-card theme-purple">
+      <div class="section-header">
+        <div class="section-icon-wrap">
+          <div class="section-emoji">🌱</div>
+          <div class="section-title-wrap">
+            <div class="section-num">المحور الخامس</div>
+            <h3>السلوك والتربية السليمة</h3>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="point-item">
+          <div class="point-dot">١</div>
+          <div class="point-text"><strong>تجنب الحماية الزائدة:</strong> عدم الإفراط في الحماية بحجة الإعاقة لأن ذلك يُقلل من شأنه</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٢</div>
+          <div class="point-text"><strong>التعبير عن الرأي:</strong> تشجيع الطفل على إبداء رأيه وتعزيز شخصيته المستقلة</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٣</div>
+          <div class="point-text"><strong>التصحيح بخصوصية:</strong> تصحيح السلوك غير المناسب بعيداً عن الآخرين بأسلوب هادئ</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٤</div>
+          <div class="point-text"><strong>مساحة اللعب:</strong> تخصيص مكان للعب يحوي ألعابه المفضلة وتشجيعه على اللعب مع الآخرين</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٥</div>
+          <div class="point-text"><strong>الحوار اليومي:</strong> التحدث مع الطفل عن يومه والإجابة على تساؤلاته بقدر الإمكان</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6: القصص الملهمة -->
+    <div class="section-card theme-teal">
+      <div class="section-header">
+        <div class="section-icon-wrap">
+          <div class="section-emoji">⭐</div>
+          <div class="section-title-wrap">
+            <div class="section-num">المحور السادس</div>
+            <h3>التحفيز والإلهام</h3>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="point-item">
+          <div class="point-dot">١</div>
+          <div class="point-text"><strong>قصص النجاح:</strong> تحكي الأسرة قصص أشخاص ذوي إعاقات حققوا نجاحات مثل <strong>طه حسين وبيتهوفن</strong></div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٢</div>
+          <div class="point-text"><strong>مرافق واعٍ:</strong> السماح للطفل بالخروج مع أصدقائه برفقة شخص يفهم إعاقته لحمايته</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٣</div>
+          <div class="point-text"><strong>الدواء والمضاعفات:</strong> معرفة مضاعفات الأدوية ومتى يتم التواصل مع الطبيب</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٤</div>
+          <div class="point-text"><strong>الرعاية المتوازنة:</strong> تقديم الرعاية بما يتناسب مع طبيعة الإعاقة دون إفراط أو تفريط</div>
+        </div>
+        <div class="point-item">
+          <div class="point-dot">٥</div>
+          <div class="point-text"><strong>التدخل المبكر:</strong> كلما بكّر التدخل العلاجي كان الأثر أفضل على التطور الأكاديمي والاجتماعي</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Stages of Family Journey -->
+  <div class="stages-section">
+    <div class="stages-header">
+      <div class="stages-icon">🛤️</div>
+      <div>
+        <div class="stages-title">مراحل الأسرة عند اكتشاف إعاقة الطفل</div>
+        <div class="stages-subtitle">رحلة طبيعية تمر بها كل أسرة حتى تصل إلى التكيف</div>
+      </div>
+    </div>
+    <div class="stages-timeline">
+      <div class="stage-item stage-1">
+        <div class="stage-bubble">😨</div>
+        <div class="stage-name">الصدمة</div>
+        <div class="stage-desc">أول رد فعل عند اكتشاف الإعاقة أو حدوثها</div>
+      </div>
+      <div class="arrow-connector">←</div>
+      <div class="stage-item stage-2">
+        <div class="stage-bubble">🙈</div>
+        <div class="stage-name">الإنكار</div>
+        <div class="stage-desc">رفض الواقع وتقليل الإعاقة أو نكرانها للتخفيف من الألم</div>
+      </div>
+      <div class="arrow-connector">←</div>
+      <div class="stage-item stage-3">
+        <div class="stage-bubble">😢</div>
+        <div class="stage-name">الحزن والأسى</div>
+        <div class="stage-desc">مرحلة الحزن العميق والأسى على الطفل</div>
+      </div>
+      <div class="arrow-connector">←</div>
+      <div class="stage-item stage-4">
+        <div class="stage-bubble">😡</div>
+        <div class="stage-name">الغضب واللوم</div>
+        <div class="stage-desc">إلقاء اللوم على الآخرين كالطبيب أو المعلم</div>
+      </div>
+      <div class="arrow-connector">←</div>
+      <div class="stage-item stage-5">
+        <div class="stage-bubble">😰</div>
+        <div class="stage-name">ردود فعل متنوعة</div>
+        <div class="stage-desc">الخجل، الخوف، الاكتئاب، القلق — كلها طبيعية</div>
+      </div>
+      <div class="arrow-connector">←</div>
+      <div class="stage-item stage-final">
+        <div class="stage-bubble">🌟</div>
+        <div class="stage-name">التكيف والقبول</div>
+        <div class="stage-desc">تقبّل الطفل بإعاقته والاعتراف بها والتعايش الإيجابي</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Factors Affecting Social Upbringing -->
+  <div class="factors-section">
+    <div class="stages-header">
+      <div class="stages-icon" style="background: linear-gradient(135deg, #B0E8E8, #2A8C8C);">🔍</div>
+      <div>
+        <div class="stages-title" style="color: var(--dark);">العوامل المؤثرة في التنشئة الاجتماعية</div>
+        <div class="stages-subtitle" style="color: #2A7070;">عوامل تؤثر إيجاباً أو سلباً على نشأة الطفل وشخصيته</div>
+      </div>
+    </div>
+    <div class="factors-grid">
+      <div class="factor-card">
+        <div class="factor-icon">📖</div>
+        <div class="factor-name">الثقافة الاجتماعية</div>
+        <div class="factor-desc">العادات والقيم والاتجاهات السائدة في البيئة الاجتماعية تؤثر على أساليب التنشئة</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-icon">👩‍💼</div>
+        <div class="factor-name">خروج المرأة للعمل</div>
+        <div class="factor-desc">يؤثر على الوقت المخصص للطفل، والفارق بين طفل المدينة والريف</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-icon">🏠</div>
+        <div class="factor-name">البيئة السكنية</div>
+        <div class="factor-desc">سوء الأحوال السكنية يسبب إرهاقاً وقلقاً يحول دون أداء الدور التربوي</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-icon">💰</div>
+        <div class="factor-name">الوضع الاقتصادي</div>
+        <div class="factor-desc">الفقر وسوء التغذية يؤثران على الصحة الجسمية والنفسية والعقلية للطفل</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-icon">🎓</div>
+        <div class="factor-name">المستوى الثقافي والتعليمي</div>
+        <div class="factor-desc">الأسرة ذات المستوى الثقافي المرتفع تنتج أبناء أكثر وعياً وعلماً وثقة</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-icon">💞</div>
+        <div class="factor-name">ديناميكية العلاقات الأسرية</div>
+        <div class="factor-desc">التوافق بين الوالدين واتفاقهما يهيئ المناخ الأسري لتنشئة صحيحة</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-icon">👁️</div>
+        <div class="factor-name">القدوة والنموذج</div>
+        <div class="factor-desc">الطفل يقلد ما يراه أكثر مما يسمعه — الوالدان هم المصدر الأساسي للقدوة</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-icon">👧👦</div>
+        <div class="factor-name">نوع الطفل وترتيبه</div>
+        <div class="factor-desc">الجنس وترتيب الميلاد (البكر، الأوسط، الأصغر، الوحيد) يؤثر على الشخصية</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support for Family -->
+  <div class="support-section">
+    <div class="support-title">
+      <span>🛡️</span>
+      دعم الأسرة لرعاية أطفال ذوي الاحتياجات الخاصة
+    </div>
+    <p style="opacity:0.8; font-size:14px; margin-bottom:4px;">الأسرة التي لديها طفل ذوي احتياجات خاصة هي نفسها أسرة ذات احتياجات — لذا يجب دعم الوالدين أيضاً</p>
+    <div class="support-grid">
+      <div class="support-card">
+        <div class="support-card-icon">🌡️</div>
+        <div class="support-card-title">الدفء والود</div>
+        <div class="support-card-text">الاهتمام بالاحتياجات العاطفية للطفل والمشاركة في فرحه وتهدئته وحمايته والاستمتاع بصحبته</div>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">📏</div>
+        <div class="support-card-title">الحزم والحدود</div>
+        <div class="support-card-text">وضع توقعات مناسبة لعمر الطفل وقدراته — احترام الكبار، السلوك الجيد، الجهد في المهام</div>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">💆</div>
+        <div class="support-card-title">رعاية الذات</div>
+        <div class="support-card-text">الوالدان بحاجة لرعاية أنفسهم — الرياضة، الراحة، الدعم النفسي — لتجنب الإرهاق والاكتئاب</div>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">🤲</div>
+        <div class="support-card-title">تقاسم المسؤوليات</div>
+        <div class="support-card-text">الأب والأم يتعاونان بشكل فعال — توزيع الأدوار بالاتفاق لضمان رعاية الطفل دون إرهاق أحدهما</div>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">🎯</div>
+        <div class="support-card-title">القناعة بالقدرات الحقيقية</div>
+        <div class="support-card-text">إدراك قدرات الطفل الفعلية والتعامل ضمنها — التعليم واكتساب المهارات بما يتناسب مع إمكاناته</div>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">⏰</div>
+        <div class="support-card-title">التدخل المبكر</div>
+        <div class="support-card-text">البحث عن خدمات الدعم المبكرة — أطباء متخصصون، علاج طبيعي، أخصائيو لغة وسمع ومهنيون</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Birth Order Mini Section -->
+  <div class="stages-section" style="border-top-color: var(--purple); margin-bottom: 28px;">
+    <div class="stages-header">
+      <div class="stages-icon" style="background: linear-gradient(135deg, #E0D0FF, #7B5EA7);">👶</div>
+      <div>
+        <div class="stages-title">ترتيب الميلاد وأثره على شخصية الطفل</div>
+        <div class="stages-subtitle">لكل ترتيب ميلادي سماته — على الوالدين معاملة كل طفل ككيان مستقل</div>
+      </div>
+    </div>
+    <div class="stages-timeline" style="flex-wrap: wrap; gap: 20px;">
+      <div class="stage-item stage-2" style="flex: 1; min-width: 200px;">
+        <div class="stage-bubble">🥇</div>
+        <div class="stage-name">الطفل البكر (الأول)</div>
+        <div class="stage-desc">متألق، مسؤول، يعلّم إخوته، يتلقى توقعات أعلى من والديه — قد يكون أقل شعبية لاستخدامه السلطة</div>
+      </div>
+      <div class="stage-item stage-3" style="flex: 1; min-width: 200px;">
+        <div class="stage-bubble">🌀</div>
+        <div class="stage-name">الطفل الأوسط</div>
+        <div class="stage-desc">مرن، اجتماعي، يبحث عن رفاق، مرح وجريء — قد يشعر بأنه محبوس في الوسط</div>
+      </div>
+      <div class="stage-item stage-1" style="flex: 1; min-width: 200px;">
+        <div class="stage-bubble">🌟</div>
+        <div class="stage-name">الطفل الأصغر</div>
+        <div class="stage-desc">اجتماعي بامتياز، مدلّل، أكثر ثقة بنفسه — لكن أقل استقلالية ونضجاً</div>
+      </div>
+      <div class="stage-item stage-5" style="flex: 1; min-width: 200px;">
+        <div class="stage-bubble">👑</div>
+        <div class="stage-name">الطفل الوحيد</div>
+        <div class="stage-desc">ينال كل الاهتمام — قد يكون أنانياً اتكالياً، يصعب عليه التكيف مع الآخرين</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-summary">
+    <h3>🌺 الرسالة الجوهرية للفصل الثالث</h3>
+    <p>الأسرة هي الحصن الأول والأقوى لطفل ذوي الاحتياجات الخاصة — فبتقبّلها لإعاقة طفلها، ووعيها بأساليب التربية السليمة، وتعاونها مع المتخصصين، ورعايتها لأنفسها أيضاً، تستطيع أن تمنح طفلها فرصة حقيقية للاندماج في المجتمع والنجاح في الحياة</p>
+    <div class="footer-keys">
+      <div class="key-item">💡 التقبل</div>
+      <div class="key-item">🤝 التعاون</div>
+      <div class="key-item">🌱 التدريب</div>
+      <div class="key-item">💖 الحب</div>
+      <div class="key-item">⚖️ التوازن</div>
+      <div class="key-item">⏰ التدخل المبكر</div>
+      <div class="key-item">🧘 رعاية الذات</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
